@@ -29,6 +29,16 @@ services:
     volumes:
       - ./postgres/data:/var/lib/postgresql
   
+  # adminer web UI for Postgres database management
+  adminer:
+    image: adminer:latest
+    container_name: adminer
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    ports:
+      - "8081:8080"
+
   # redis database for paperless-ngx
   redis:
     image: docker.io/library/redis:8
@@ -38,7 +48,7 @@ services:
       - ./redis/.env
     volumes:
       - ./redis/data:/data
-  
+
   # gotenberg service that paperless uses for document conversion
   gotenberg:
     image: docker.io/gotenberg/gotenberg:8.25
