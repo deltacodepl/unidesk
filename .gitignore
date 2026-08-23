@@ -1,0 +1,19 @@
+# Environment files containing secrets
+*.env
+!*.env.example
+
+# Databases, indexes, and runtime data
+*.db
+*.db-shm
+*.db-wal
+*.pickle
+*.rdb
+*.log
+*.lock
+
+# App-specific persistent data folders
+open-webui/data/
+paperless-ai/data/
+paperless/data/
+paperless/media/
+redis/data/
